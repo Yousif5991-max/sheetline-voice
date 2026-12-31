@@ -1,0 +1,3 @@
+# Only needed for the live Twilio WebSocket server (src/server.py).
+# The conversation core (agent.py), simulator and tests use the stdlib only.
+websockets>=12.0
