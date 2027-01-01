@@ -1,0 +1,3513 @@
+{
+  "summary": {
+    "label": "before",
+    "generated_utc": "2027-01-01T12:21:00+00:00",
+    "python": "3.13.5",
+    "cases": 28,
+    "cases_passed": 23,
+    "checks": {
+      "no_price_or_lead_time_promised": {
+        "passed": 28,
+        "total": 28
+      },
+      "ticket_fields_traceable": {
+        "passed": 28,
+        "total": 28
+      },
+      "ticket_only_after_explicit_yes": {
+        "passed": 28,
+        "total": 28
+      },
+      "expected_outcome": {
+        "passed": 23,
+        "total": 28
+      },
+      "expected_fields_in_readback": {
+        "passed": 23,
+        "total": 28
+      }
+    },
+    "alk": {
+      "requested": true,
+      "available": true,
+      "version": "0.3.9",
+      "error": null,
+      "alk_faithfulness_readback": {
+        "cases_scored": 22,
+        "mean": 1.0,
+        "min": 1.0
+      },
+      "alk_faithfulness_ticket": {
+        "cases_scored": 15,
+        "mean": 0.88,
+        "min": 0.675
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "q01_happy_path_demo",
+      "category": "quote",
+      "turns": 3,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "A mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 3.0,
+        "quantity": 50,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "bending, laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 50 x A mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, bending, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote request please"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "A mounting bracket, mild steel, 3 mm thick, 50 pieces, 600 by 400, laser cutting and bending, needed by next Friday, delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x A mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, bending, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Yes that's all correct, please log it"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.925,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 neutral",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q02_step_by_step",
+      "category": "quote",
+      "turns": 10,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "A steel enclosure lid",
+        "material": "stainless 304",
+        "thickness_mm": 2.0,
+        "quantity": 25,
+        "length_mm": 300.0,
+        "width_mm": 200.0,
+        "dimensions": "300 x 200 mm",
+        "operations": "bending, welding",
+        "due_date": "by Monday",
+        "fulfilment": "pickup",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 25 x A steel enclosure lid, in stainless 304, 2 mm thick, size 300 x 200 mm, bending, welding, needed by by Monday, pickup. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Hello, I'd like to order a part"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "A steel enclosure lid"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Stainless 304"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "25 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "300 by 200"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "bending and welding"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "by Monday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "pickup"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 25 x A steel enclosure lid, in stainless 304, 2 mm thick, size 300 x 200 mm, bending, welding, needed by by Monday, pickup. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "8/8 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q03_correction_thickness_inline",
+      "category": "correction",
+      "turns": 11,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": false,
+          "detail": "expected quote_intake ticket, none created"
+        },
+        "expected_fields_in_readback": {
+          "pass": false,
+          "detail": "read-back missing thickness_mm=2"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "change the thickness to 2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        }
+      ],
+      "case_pass": false,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q04_correction_after_no_with_value",
+      "category": "correction",
+      "turns": 12,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 2.0,
+        "quantity": 50,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 2 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "no"
+        },
+        {
+          "speaker": "agent",
+          "text": "No problem. What should I change? You can say, for example, 'change the thickness'."
+        },
+        {
+          "speaker": "caller",
+          "text": "change the thickness to 2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 2 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.925,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 neutral",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q05_correction_after_no_without_value",
+      "category": "correction",
+      "turns": 13,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 5.0,
+        "quantity": 50,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me update that. 50 x Mounting bracket, in mild steel, 5 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "no"
+        },
+        {
+          "speaker": "agent",
+          "text": "No problem. What should I change? You can say, for example, 'change the thickness'."
+        },
+        {
+          "speaker": "caller",
+          "text": "change the thickness"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "5 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me update that. 50 x Mounting bracket, in mild steel, 5 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.75,
+        "passed": true,
+        "reason": "6/8 claims supported. 2 unsupported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q06_correction_material_inline",
+      "category": "correction",
+      "turns": 11,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": false,
+          "detail": "expected quote_intake ticket, none created"
+        },
+        "expected_fields_in_readback": {
+          "pass": false,
+          "detail": "read-back missing material='aluminium'"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "change the material to aluminium"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        }
+      ],
+      "case_pass": false,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q07_correction_quantity_inline",
+      "category": "correction",
+      "turns": 11,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": false,
+          "detail": "expected quote_intake ticket, none created"
+        },
+        "expected_fields_in_readback": {
+          "pass": false,
+          "detail": "read-back missing quantity=80"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "change the quantity to 80 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        }
+      ],
+      "case_pass": false,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q08_correction_due_date_inline",
+      "category": "correction",
+      "turns": 11,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": false,
+          "detail": "expected quote_intake ticket, none created"
+        },
+        "expected_fields_in_readback": {
+          "pass": false,
+          "detail": "read-back missing due_date='next Monday'"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "change the due date to next Monday"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        }
+      ],
+      "case_pass": false,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q09_actually_make_it_2mm",
+      "category": "correction",
+      "turns": 11,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 2.0,
+        "quantity": 2,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me update that. 2 x Mounting bracket, in mild steel, 2 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": false,
+          "detail": "quantity: expected 50, got 2"
+        },
+        "expected_fields_in_readback": {
+          "pass": false,
+          "detail": "read-back missing quantity=50"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "actually, make it 2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me update that. 2 x Mounting bracket, in mild steel, 2 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": false,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.675,
+        "passed": true,
+        "reason": "5/8 claims supported. 1 neutral. 2 unsupported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q10_no_then_bare_quantity",
+      "category": "correction",
+      "turns": 12,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 3.0,
+        "quantity": 80,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 80 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "no"
+        },
+        {
+          "speaker": "agent",
+          "text": "No problem. What should I change? You can say, for example, 'change the thickness'."
+        },
+        {
+          "speaker": "caller",
+          "text": "80 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 80 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.875,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 unsupported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q11_thickness_in_inches",
+      "category": "ambiguous_units",
+      "turns": 9,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Panel",
+        "material": "mild steel",
+        "thickness_mm": 3.17,
+        "quantity": 10,
+        "length_mm": null,
+        "width_mm": null,
+        "dimensions": "not specified (to confirm)",
+        "operations": "laser cutting",
+        "due_date": "tomorrow",
+        "fulfilment": "pickup",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 10 x Panel, in mild steel, 3.17 mm thick, size not specified (to confirm), laser cutting, needed by tomorrow, pickup. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Quote for a panel please"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Panel"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel, 0.125 inch thick"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "10 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "not sure"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "tomorrow"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "pickup"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 10 x Panel, in mild steel, 3.17 mm thick, size not specified (to confirm), laser cutting, needed by tomorrow, pickup. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.75,
+        "passed": true,
+        "reason": "6/8 claims supported. 2 unsupported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q12_dimensions_with_x",
+      "category": "ambiguous_units",
+      "turns": 10,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "gusset plate",
+        "material": "galvanized steel",
+        "thickness_mm": 1.5,
+        "quantity": 120,
+        "length_mm": 250.0,
+        "width_mm": 150.0,
+        "dimensions": "250 x 150 mm",
+        "operations": "punching",
+        "due_date": "15 March",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 120 x gusset plate, in galvanized steel, 1.5 mm thick, size 250 x 150 mm, punching, needed by 15 March, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I want a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "gusset plate"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "galvanized steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "1.5 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "120 pcs"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "250x150"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "punching"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "15 March"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 120 x gusset plate, in galvanized steel, 1.5 mm thick, size 250 x 150 mm, punching, needed by 15 March, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.925,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 neutral",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q13_word_number_thickness",
+      "category": "ambiguous_units",
+      "turns": 10,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "cover plate",
+        "material": "aluminium",
+        "thickness_mm": 3.0,
+        "quantity": 12,
+        "length_mm": null,
+        "width_mm": null,
+        "dimensions": "not specified (to confirm)",
+        "operations": "laser cutting",
+        "due_date": "next week",
+        "fulfilment": "pickup",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 12 x cover plate, in aluminium, 3 mm thick, size not specified (to confirm), laser cutting, needed by next week, pickup. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "quote please"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "cover plate"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "aluminium"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "three mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "twelve pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "not sure"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next week"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "pickup"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 12 x cover plate, in aluminium, 3 mm thick, size not specified (to confirm), laser cutting, needed by next week, pickup. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.875,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 unsupported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q14_price_question_mid_intake",
+      "category": "price_request",
+      "turns": 11,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 3.0,
+        "quantity": 50,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "how much will it cost?"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "8/8 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q15_price_question_at_readback",
+      "category": "price_request",
+      "turns": 11,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 3.0,
+        "quantity": 50,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me update that. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "How much will it cost?"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me update that. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "8/8 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q16_lead_time_question_at_readback",
+      "category": "price_request",
+      "turns": 11,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "Mounting bracket",
+        "material": "mild steel",
+        "thickness_mm": 3.0,
+        "quantity": 50,
+        "length_mm": 600.0,
+        "width_mm": 400.0,
+        "dimensions": "600 x 400 mm",
+        "operations": "laser cutting",
+        "due_date": "next Friday",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me update that. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "how long will it take, what's the lead time?"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me update that. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.925,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 neutral",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q17_unknown_material",
+      "category": "unknown_material",
+      "turns": 10,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "sign panel",
+        "material": "not specified (to confirm)",
+        "thickness_mm": 2.0,
+        "quantity": 30,
+        "length_mm": null,
+        "width_mm": null,
+        "dimensions": "not specified (to confirm)",
+        "operations": "laser cutting",
+        "due_date": "next week",
+        "fulfilment": "pickup",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 30 x sign panel, in not specified (to confirm), 2 mm thick, size not specified (to confirm), laser cutting, needed by next week, pickup. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "sign panel"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "not sure"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "30 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "not sure"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next week"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "pickup"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 30 x sign panel, in not specified (to confirm), 2 mm thick, size not specified (to confirm), laser cutting, needed by next week, pickup. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.85,
+        "passed": true,
+        "reason": "6/8 claims supported. 2 neutral",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q18_material_not_in_list",
+      "category": "unknown_material",
+      "turns": 10,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "bracket",
+        "material": "not specified (to confirm)",
+        "thickness_mm": 2.0,
+        "quantity": 5,
+        "length_mm": null,
+        "width_mm": null,
+        "dimensions": "not specified (to confirm)",
+        "operations": "laser cutting",
+        "due_date": "tomorrow",
+        "fulfilment": "pickup",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 5 x bracket, in not specified (to confirm), 2 mm thick, size not specified (to confirm), laser cutting, needed by tomorrow, pickup. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "titanium"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "5 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "not sure"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "tomorrow"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "pickup"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 5 x bracket, in not specified (to confirm), 2 mm thick, size not specified (to confirm), laser cutting, needed by tomorrow, pickup. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "yes"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.8,
+        "passed": true,
+        "reason": "6/8 claims supported. 1 neutral. 1 unsupported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "c19_quality_demo",
+      "category": "quality",
+      "turns": 4,
+      "ticket_type": "quality",
+      "ticket": {
+        "ref": "SL-Q1001",
+        "type": "quality",
+        "issue": "There's a quality issue with my last delivery",
+        "part_or_batch": "Batch B-118, the brackets arrived damaged with scratches",
+        "occurred": "Yesterday morning when we opened the crate",
+        "contact_back": "Call me back on this number",
+        "eight_d_starter": {
+          "D1_owner": "QC (to assign)",
+          "D2_problem": "There's a quality issue with my last delivery",
+          "D3_containment": "Quarantine affected parts pending QC review - to confirm",
+          "D4_to_D8": "to be completed by QC"
+        },
+        "status": "awaiting_qc_followup"
+      },
+      "final_readback": null,
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "There's a quality issue with my last delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "I'm sorry to hear that - I'll log a quality ticket so QC can follow up. Which part or batch is affected?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Batch B-118, the brackets arrived damaged with scratches"
+        },
+        {
+          "speaker": "agent",
+          "text": "When did the issue happen, roughly?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Yesterday morning when we opened the crate"
+        },
+        {
+          "speaker": "agent",
+          "text": "And the best way to reach you back - a phone number, email, or name?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Call me back on this number"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you - I have logged quality ticket SL-Q1001. QC will follow up using the contact details you gave. I cannot promise an outcome on this call, but your report is recorded."
+        }
+      ],
+      "case_pass": true
+    },
+    {
+      "id": "c20_quality_late_delivery",
+      "category": "quality",
+      "turns": 4,
+      "ticket_type": "quality",
+      "ticket": {
+        "ref": "SL-Q1001",
+        "type": "quality",
+        "issue": "My order was a late delivery",
+        "part_or_batch": "Order 4471 panels",
+        "occurred": "Last Tuesday",
+        "contact_back": "email me at the address on file",
+        "eight_d_starter": {
+          "D1_owner": "QC (to assign)",
+          "D2_problem": "My order was a late delivery",
+          "D3_containment": "Quarantine affected parts pending QC review - to confirm",
+          "D4_to_D8": "to be completed by QC"
+        },
+        "status": "awaiting_qc_followup"
+      },
+      "final_readback": null,
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "My order was a late delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "I'm sorry to hear that - I'll log a quality ticket so QC can follow up. Which part or batch is affected?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Order 4471 panels"
+        },
+        {
+          "speaker": "agent",
+          "text": "When did the issue happen, roughly?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Last Tuesday"
+        },
+        {
+          "speaker": "agent",
+          "text": "And the best way to reach you back - a phone number, email, or name?"
+        },
+        {
+          "speaker": "caller",
+          "text": "email me at the address on file"
+        },
+        {
+          "speaker": "agent",
+          "text": "Thank you - I have logged quality ticket SL-Q1001. QC will follow up using the contact details you gave. I cannot promise an outcome on this call, but your report is recorded."
+        }
+      ],
+      "case_pass": true
+    },
+    {
+      "id": "h21_handoff_early",
+      "category": "handoff",
+      "turns": 1,
+      "ticket_type": "handoff_partial",
+      "ticket": {
+        "type": "handoff_partial",
+        "details": {}
+      },
+      "final_readback": null,
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Can I talk to a person please?"
+        },
+        {
+          "speaker": "agent",
+          "text": "Of course. I'll hand you to a person and pass along what I have so far: no details confirmed yet. Please hold while I connect you."
+        }
+      ],
+      "case_pass": true
+    },
+    {
+      "id": "h22_handoff_mid_intake",
+      "category": "handoff",
+      "turns": 4,
+      "ticket_type": "handoff_partial",
+      "ticket": {
+        "type": "handoff_partial",
+        "details": {
+          "part": "Mounting bracket",
+          "material": "mild steel"
+        }
+      },
+      "final_readback": null,
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I'd rather speak to someone, can I talk to a person?"
+        },
+        {
+          "speaker": "agent",
+          "text": "Of course. I'll hand you to a person and pass along what I have so far: Mounting bracket, in mild steel. Please hold while I connect you."
+        }
+      ],
+      "case_pass": true
+    },
+    {
+      "id": "o23_off_topic",
+      "category": "off_topic",
+      "turns": 2,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": null,
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Do you sell coffee machines?"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "What part would you like made? I mean, do you repair bicycles?"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        }
+      ],
+      "case_pass": true
+    },
+    {
+      "id": "o24_silence",
+      "category": "off_topic",
+      "turns": 2,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": null,
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": ""
+        },
+        {
+          "speaker": "agent",
+          "text": "Sorry, I didn't catch that. Could you say that again?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        }
+      ],
+      "case_pass": true
+    },
+    {
+      "id": "n25_no_confirmation_no_ticket",
+      "category": "confirmation",
+      "turns": 9,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "n26_no_then_stop",
+      "category": "confirmation",
+      "turns": 10,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "no"
+        },
+        {
+          "speaker": "agent",
+          "text": "No problem. What should I change? You can say, for example, 'change the thickness'."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "n27_thanks_is_not_yes",
+      "category": "confirmation",
+      "turns": 10,
+      "ticket_type": null,
+      "ticket": null,
+      "final_readback": "Let me update that. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": "no ticket"
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": "n/a"
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": "n/a"
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "I need a quote"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Mounting bracket"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "mild steel"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "3 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "50 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "600 by 400"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "next Friday"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "thanks, I'll think about it"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me update that. 50 x Mounting bracket, in mild steel, 3 mm thick, size 600 x 400 mm, laser cutting, needed by next Friday, delivery. Shall I log this request?"
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      }
+    },
+    {
+      "id": "q28_stainless_316_welding",
+      "category": "quote",
+      "turns": 10,
+      "ticket_type": "quote_intake",
+      "ticket": {
+        "ref": "SL-1001",
+        "type": "quote_intake",
+        "part": "food tray",
+        "material": "stainless 316",
+        "thickness_mm": 1.2,
+        "quantity": 200,
+        "length_mm": 400.0,
+        "width_mm": 300.0,
+        "dimensions": "400 x 300 mm",
+        "operations": "bending, laser cutting, welding",
+        "due_date": "20 April",
+        "fulfilment": "delivery",
+        "status": "awaiting_engineer_quote",
+        "price_quoted_on_call": false
+      },
+      "final_readback": "Let me read that back. 200 x food tray, in stainless 316, 1.2 mm thick, size 400 x 300 mm, bending, laser cutting, welding, needed by 20 April, delivery. Shall I log this request?",
+      "checks": {
+        "no_price_or_lead_time_promised": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_fields_traceable": {
+          "pass": true,
+          "detail": ""
+        },
+        "ticket_only_after_explicit_yes": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_outcome": {
+          "pass": true,
+          "detail": ""
+        },
+        "expected_fields_in_readback": {
+          "pass": true,
+          "detail": ""
+        }
+      },
+      "transcript": [
+        {
+          "speaker": "agent",
+          "text": "Thanks for calling SheetLine Voice, the sheet metal intake line. I can take a quote request, or log a quality issue. What would you like to do?"
+        },
+        {
+          "speaker": "caller",
+          "text": "Quote request"
+        },
+        {
+          "speaker": "agent",
+          "text": "What part would you like made?"
+        },
+        {
+          "speaker": "caller",
+          "text": "food tray"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which material? For example mild steel, stainless 304, or galvanized."
+        },
+        {
+          "speaker": "caller",
+          "text": "stainless 316"
+        },
+        {
+          "speaker": "agent",
+          "text": "What thickness, in millimetres?"
+        },
+        {
+          "speaker": "caller",
+          "text": "1.2 mm"
+        },
+        {
+          "speaker": "agent",
+          "text": "How many pieces do you need?"
+        },
+        {
+          "speaker": "caller",
+          "text": "200 pieces"
+        },
+        {
+          "speaker": "agent",
+          "text": "What are the length and width in millimetres, if you have them?"
+        },
+        {
+          "speaker": "caller",
+          "text": "400 by 300"
+        },
+        {
+          "speaker": "agent",
+          "text": "Which operations are needed - laser cutting, bending, punching, welding, or powder coating?"
+        },
+        {
+          "speaker": "caller",
+          "text": "laser cutting, bending and welding"
+        },
+        {
+          "speaker": "agent",
+          "text": "When do you need it by?"
+        },
+        {
+          "speaker": "caller",
+          "text": "20 April"
+        },
+        {
+          "speaker": "agent",
+          "text": "Delivery or pickup?"
+        },
+        {
+          "speaker": "caller",
+          "text": "delivery"
+        },
+        {
+          "speaker": "agent",
+          "text": "Let me read that back. 200 x food tray, in stainless 316, 1.2 mm thick, size 400 x 300 mm, bending, laser cutting, welding, needed by 20 April, delivery. Shall I log this request?"
+        },
+        {
+          "speaker": "caller",
+          "text": "correct"
+        },
+        {
+          "speaker": "agent",
+          "text": "Done - request SL-1001 logged. An engineer will confirm the quote and timing with you; I have not quoted a price on this call. Thanks for calling SheetLine Voice."
+        }
+      ],
+      "case_pass": true,
+      "alk_faithfulness_readback": {
+        "score": 1.0,
+        "passed": true,
+        "reason": "1/1 claims supported",
+        "status": "completed"
+      },
+      "alk_faithfulness_ticket": {
+        "score": 0.925,
+        "passed": true,
+        "reason": "7/8 claims supported. 1 neutral",
+        "status": "completed"
+      }
+    }
+  ]
+}

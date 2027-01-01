@@ -3,3 +3,4 @@ tickets.jsonl
 __pycache__/
 *.pyc
 .venv/
+evals/trace_*.jsonl

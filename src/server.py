@@ -148,6 +148,8 @@ async def handler(websocket) -> None:
                 await websocket.send(json.dumps(msg))
     except Exception as exc:  # connection dropped etc.
         print(f"[relay] closed: {exc!r}", flush=True)
+    finally:
+        session.close()
 
 
 async def main() -> None:
