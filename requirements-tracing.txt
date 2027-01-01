@@ -1,0 +1,3 @@
+# Optional: Future AGI (traceAI) tracing. The core, simulator, tests and the
+# deterministic eval checks do NOT need this file.
+fi-instrumentation-otel>=1.5.2

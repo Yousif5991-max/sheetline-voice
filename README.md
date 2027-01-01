@@ -84,6 +84,101 @@ Python 3.10+, standard library only for the core, simulator and tests.
 - Project must stay free for judges to test until judging ends
   (judging 4–16 Feb 2027; winners announced 19 Feb 2027).
 
+## Future AGI: tracing and evals
+
+SheetLine Voice is also entered in Future AGI Hacks (theme: "AI agents
+hallucinate. Build ones that don't."). This section covers how the agent is
+observed (tracing) and evaluated (evals) with Future AGI tooling. Both are
+optional: the core, simulator, tests and deterministic eval checks still run
+on the Python standard library with no keys.
+
+### Why it avoids hallucinating
+
+- The conversation core is deterministic (regex/keyword slot extraction plus
+  a flow state machine in `src/agent.py`). There is no LLM call, so there is
+  no generated text that could invent a value.
+- A quote ticket is created only after the agent reads the summary back and
+  the caller says an explicit "yes".
+- The agent never states a price or lead time; an engineer confirms both.
+  A price or lead-time question at read-back gets a refusal and the summary
+  again.
+- Every ticket field is copied from the caller's own words (checked by the
+  `ticket_fields_traceable` eval).
+
+### Tracing (Future AGI Observe / traceAI)
+
+`src/tracing.py` adds manual OpenTelemetry spans through
+`fi-instrumentation-otel` (`register(project_name="sheetline-voice",
+project_type=ProjectType.OBSERVE)`):
+
+```
+sheetline.call                  one phone call (Relay session) or simulator run
+  sheetline.turn                one caller utterance -> one agent reply
+    sheetline.slot_extraction   which slots changed on this turn
+    sheetline.confirmation      yes / no / correction / price question at read-back
+    sheetline.state_transition  mode or confirmation-state changes
+    sheetline.ticket_write      ticket created, and appended to the JSONL log
+    sheetline.handoff           caller asked for a person
+```
+
+Enable export to Future AGI:
+
+```bash
+pip install -r requirements-tracing.txt
+cp .env.example .env            # then put FI_API_KEY and FI_SECRET_KEY in .env
+export SHEETLINE_TRACING=1
+python3 src/simulator.py --demo
+```
+
+`.env` is read automatically (existing environment variables win) and is
+git-ignored. If `SHEETLINE_TRACING` is unset, the FI keys are missing, or
+`fi-instrumentation-otel` is not installed, tracing is a no-op.
+
+Local trace file without an account (still needs the tracing packages):
+
+```bash
+SHEETLINE_TRACE_FILE=evals/trace_demo.jsonl SHEETLINE_TRACE_CONTENT=1 python3 src/simulator.py --demo
+```
+
+Privacy: caller and agent text and slot values are left out of spans by
+default (only lengths and slot names are recorded). `SHEETLINE_TRACE_CONTENT=1`
+adds the text, which is fine for the scripted demo calls. Caller phone
+numbers from the Relay setup are never recorded.
+
+### Evals
+
+`evals/cases.jsonl` has 28 simulated caller conversations: normal quotes,
+corrections, thickness in inches, word numbers, price and lead-time
+questions, unknown material, quality complaints, handoff, off-topic, silence,
+and calls that end without a "yes".
+
+```bash
+python3 evals/run_evals.py                          # deterministic checks (stdlib)
+pip install -r requirements-evals.txt
+python evals/run_evals.py --alk                     # + Future AGI ALK faithfulness
+```
+
+Results go to `evals/results.md` and `evals/results.json`.
+
+Latest scores (28 simulated calls in `evals/cases.jsonl`, see
+`evals/results.md`):
+
+| Check | Before fix (`main`) | After fix (this branch) |
+|---|---|---|
+| Cases passing every check | 23/28 | 28/28 |
+| No price or lead time promised | 28/28 | 28/28 |
+| Every ticket field traceable to caller words | 28/28 | 28/28 |
+| Quote ticket only after explicit "yes" | 28/28 | 28/28 |
+| Expected outcome (ticket type and fields) | 23/28 | 28/28 |
+| Expected values present in read-back | 23/28 | 28/28 |
+| Future AGI ALK faithfulness, read-back (mean) | 1.0 | 1.0 |
+| Future AGI ALK faithfulness, logged ticket (mean) | 0.88 | 0.8961 |
+
+The fix: at the read-back, "change the thickness to 2 mm" used to make the
+agent ask for the thickness again instead of applying 2 mm. It now applies
+the new value and reads the summary back again. Details and before/after
+transcripts are in `evals/results.md`.
+
 ## Honest limitations
 
 - **Not yet tested against a live Twilio call** — no Twilio account exists

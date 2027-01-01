@@ -14,7 +14,37 @@ Design rules baked in:
 from __future__ import annotations
 
 import re
+from contextlib import nullcontext
 from dataclasses import dataclass, field
+
+try:  # tracing is optional; the core must run on the stdlib alone
+    import tracing
+except Exception:  # pragma: no cover - tracing.py missing or broken
+    tracing = None
+
+
+def _span(name: str, kind: str = "CHAIN", **attrs):
+    if tracing is None:
+        return nullcontext(_Noop())
+    try:
+        if not tracing.enabled():
+            return nullcontext(_Noop())
+        return tracing.span(name, kind, **attrs)
+    except Exception:
+        return nullcontext(_Noop())
+
+
+class _Noop:
+    def set(self, **attrs) -> None:
+        return None
+
+
+def _content_attrs(prefix: str, text: str) -> dict:
+    """Lengths always; raw text only when SHEETLINE_TRACE_CONTENT=1."""
+    attrs = {f"{prefix}.chars": len(text or "")}
+    if tracing is not None and tracing.include_content():
+        attrs[f"{prefix}"] = text
+    return attrs
 
 WORD_NUMBERS = {
     "one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6,
@@ -94,6 +124,10 @@ class SheetLineAgent:
     awaiting_confirmation: bool = False
     last_question_slot: str | None = None
     _counter: int = 1000
+    # True once the read-back summary was spoken and the caller said "no"
+    # (the agent is waiting to hear what to change).
+    awaiting_correction: bool = False
+    turn_index: int = 0
 
     # -- public API -------------------------------------------------------
     def greeting(self) -> str:
@@ -104,6 +138,85 @@ class SheetLineAgent:
         )
 
     def respond(self, user_text: str) -> Reply:
+        self.turn_index += 1
+        text = (user_text or "").strip()
+        with _span(
+            "sheetline.turn",
+            "CHAIN",
+            **{
+                "sheetline.turn.index": self.turn_index,
+                "sheetline.mode.before": self.mode,
+                "sheetline.awaiting_confirmation.before": self.awaiting_confirmation,
+                **_content_attrs("input.value", text),
+            },
+        ) as turn:
+            self._trace_before = (dict(self.slots), dict(self.quality))
+            before_slots, before_quality = self._trace_before
+            before_state = self._state_label()
+            reply = self._respond(user_text)
+            changed = sorted(
+                k for k in set(before_slots) | set(self.slots)
+                if before_slots.get(k) != self.slots.get(k)
+            )
+            changed += sorted(
+                "quality." + k for k in set(before_quality) | set(self.quality)
+                if before_quality.get(k) != self.quality.get(k)
+            )
+            after_state = self._state_label()
+            if after_state != before_state:
+                with _span("sheetline.state_transition", "CHAIN") as st:
+                    st.set(**{"sheetline.state.from": before_state,
+                              "sheetline.state.to": after_state})
+            if reply.ticket is not None:
+                with _span("sheetline.ticket_write", "TOOL") as tw:
+                    tw.set(**{
+                        "sheetline.ticket.type": reply.ticket.get("type"),
+                        "sheetline.ticket.ref": reply.ticket.get("ref"),
+                        "sheetline.ticket.stage": "created_in_agent",
+                    })
+            if reply.action == "handoff":
+                with _span("sheetline.handoff", "TOOL") as ho:
+                    ho.set(**{"sheetline.handoff.reason": "caller asked for a person",
+                              "sheetline.handoff.partial_slots": sorted(self.slots)})
+            turn.set(**{
+                "sheetline.mode.after": self.mode,
+                "sheetline.reply.action": reply.action,
+                "sheetline.reply.ticket_created": reply.ticket is not None,
+                "sheetline.next_question_slot": self.last_question_slot,
+                **_content_attrs("output.value", reply.text),
+            })
+            return reply
+
+    def _trace_extraction(self) -> None:
+        """Emit the slot_extraction span right after extraction ran."""
+        before_slots, before_quality = getattr(self, "_trace_before", ({}, {}))
+        changed = sorted(
+            k for k in set(before_slots) | set(self.slots)
+            if before_slots.get(k) != self.slots.get(k)
+        )
+        changed += sorted(
+            "quality." + k for k in set(before_quality) | set(self.quality)
+            if before_quality.get(k) != self.quality.get(k)
+        )
+        with _span("sheetline.slot_extraction", "TOOL") as ex:
+            ex.set(**{
+                "sheetline.slots.changed": changed,
+                "sheetline.slots.filled": sorted(self.slots),
+            })
+            if tracing is not None and tracing.include_content():
+                ex.set(**{"sheetline.slots.values": {
+                    k: v for k, v in self.slots.items() if k != "operations_list"
+                }})
+        self._trace_before = (dict(self.slots), dict(self.quality))
+
+    def _state_label(self) -> str:
+        if self.awaiting_confirmation:
+            return f"{self.mode}:awaiting_confirmation"
+        if self.awaiting_correction:
+            return f"{self.mode}:awaiting_correction"
+        return self.mode
+
+    def _respond(self, user_text: str) -> Reply:
         text = (user_text or "").strip()
         low = text.lower()
         if not text:
@@ -127,10 +240,25 @@ class SheetLineAgent:
                 + dict(QUALITY_FLOW)["part_or_batch"]
             )
 
+        # Correction after the read-back ("no" -> "change the thickness"):
+        # apply it here instead of treating it as a fresh answer.
+        if (
+            self.awaiting_correction
+            and self.mode == "intake"
+            and not self.awaiting_confirmation
+        ):
+            handled = self._handle_correction(text, low)
+            self._trace_extraction()
+            if handled is not None:
+                return handled
+            self.awaiting_correction = False
+
+        before = dict(self.slots)
         self._extract(text, low)
+        self._trace_extraction()
 
         if self.awaiting_confirmation:
-            return self._handle_confirmation(text, low)
+            return self._handle_confirmation(text, low, before)
 
         if self.mode == "quality":
             return self._quality_step(text)
@@ -170,7 +298,11 @@ class SheetLineAgent:
         if m:
             qty = int(m.group(1))
         else:
-            m = re.search(r"\b(?:quantity|qty|need|want|make|order)\D{0,12}?(\d+)\b", low)
+            m = re.search(
+                r"\b(?:quantity|qty|need|want|make|order)\D{0,12}?(\d+)\b"
+                r"(?!\s*(?:mm\b|millimet|inch|cm\b|x\b|by\b|\u00d7))",
+                low,
+            )
             if m:
                 qty = int(m.group(1))
             elif self.last_question_slot == "quantity":
@@ -247,13 +379,27 @@ class SheetLineAgent:
                 continue
             self.last_question_slot = slot
             return Reply(prompt)
-        self.awaiting_confirmation = True
-        self.last_question_slot = None
-        return Reply(
-            "Let me read that back. " + self._summary() + ". Shall I log this request?"
-        )
+        return self._read_back()
 
-    def _handle_confirmation(self, text: str, low: str) -> Reply:
+    def _read_back(self, prefix: str = "Let me read that back. ") -> Reply:
+        self.awaiting_confirmation = True
+        self.awaiting_correction = False
+        self.last_question_slot = None
+        return Reply(prefix + self._summary() + ". Shall I log this request?")
+
+    def _asks_price_or_lead_time(self, low: str) -> bool:
+        return bool(re.search(
+            r"\b(how much|price|pricing|cost|costs|quote me|rate|lead time|"
+            r"how long|how soon|when will it be ready)\b", low))
+
+    def _handle_confirmation(self, text: str, low: str, before: dict | None = None) -> Reply:
+        with _span("sheetline.confirmation", "CHAIN") as cf:
+            reply, outcome = self._confirmation_reply(text, low, before or {})
+            cf.set(**{"sheetline.confirmation.outcome": outcome,
+                      "sheetline.confirmation.ticket_created": reply.ticket is not None})
+            return reply
+
+    def _confirmation_reply(self, text: str, low: str, before: dict):
         core = re.sub(r"[^a-z ]", "", low).strip()
         if core in YES_WORDS or core.startswith("yes"):
             self._counter += 1
@@ -282,43 +428,107 @@ class SheetLineAgent:
                 "and timing with you; I have not quoted a price on this call. "
                 "Thanks for calling SheetLine Voice.",
                 ticket=ticket,
-            )
-        if "change" in low:
-            changes = {
-                "thickness": "thickness_mm", "material": "material",
-                "quantity": "quantity", "part": "part",
-                "date": "due_date", "deadline": "due_date",
-                "due": "due_date", "delivery": "fulfilment",
-                "pickup": "fulfilment",
-            }
-            prompts = dict(INTAKE_FLOW)
-            for word, slot in changes.items():
-                if word in low and slot in prompts:
-                    self.slots.pop(slot, None)
-                    self.awaiting_confirmation = False
-                    self.last_question_slot = slot
-                    return Reply(prompts[slot])
-            if "dimension" in low or "size" in low:
-                for key in ("dimensions", "length_mm", "width_mm"):
-                    self.slots.pop(key, None)
-                self.awaiting_confirmation = False
-                self.last_question_slot = "dimensions"
-                return Reply(prompts["dimensions"])
-            if "operation" in low:
-                self.slots.pop("operations", None)
-                self.slots.pop("operations_list", None)
-                self.awaiting_confirmation = False
-                self.last_question_slot = "operations"
-                return Reply(prompts["operations"])
+            ), "yes"
+        if self._is_correction(low):
+            reply = self._handle_correction(text, low, before)
+            if reply is not None:
+                return reply, "correction"
+        if self._asks_price_or_lead_time(low):
+            # Never quote a price or lead time; repeat the read-back instead.
+            return Reply(
+                "I can't give a price or a delivery time on this call - an engineer "
+                "confirms the quote and timing with you after the request is logged. "
+                + self._summary() + ". Shall I log this request?"
+            ), "price_or_lead_time_question"
         if core in NO_WORDS or core.startswith("no"):
             self.awaiting_confirmation = False
+            self.awaiting_correction = True
             return Reply(
                 "No problem. What should I change? You can say, for example, "
                 "'change the thickness'."
-            )
+            ), "no"
         return Reply(
             "Let me update that. " + self._summary() + ". Shall I log this request?"
-        )
+        ), "restated"
+
+    # -- corrections ------------------------------------------------------
+    _CHANGE_WORDS = {
+        "thickness": "thickness_mm", "thick": "thickness_mm",
+        "material": "material", "quantity": "quantity", "part": "part",
+        "date": "due_date", "deadline": "due_date", "due": "due_date",
+        "delivery": "fulfilment", "pickup": "fulfilment",
+    }
+
+    def _is_correction(self, low: str) -> bool:
+        return bool(re.search(
+            r"\b(change|correct|correction|instead|actually|rather|make it|"
+            r"should be|wrong)\b", low))
+
+    def _correction_target(self, low: str) -> str | None:
+        if "dimension" in low or "size" in low:
+            return "dimensions"
+        if "operation" in low:
+            return "operations"
+        for word, slot in self._CHANGE_WORDS.items():
+            if re.search(rf"\b{word}\b", low):
+                return slot
+        return None
+
+    def _slot_keys(self, slot: str) -> tuple:
+        if slot == "dimensions":
+            return ("dimensions", "length_mm", "width_mm")
+        if slot == "operations":
+            return ("operations", "operations_list")
+        return (slot,)
+
+    def _handle_correction(self, text: str, low: str, before: dict | None = None):
+        """Apply a correction to the read-back summary.
+
+        - "change the thickness to 2 mm": the new value is in the same
+          sentence, so apply it and read the summary back again.
+        - "change the thickness": no new value, so ask that question again.
+        Returns None when the utterance is not a correction this method
+        understands (caller continues with the normal flow).
+        """
+        target = self._correction_target(low)
+        if target is None:
+            if self._is_correction(low) and self.awaiting_confirmation:
+                return None
+            return None
+        keys = self._slot_keys(target)
+        if before is None:
+            # Came here after "no": nothing extracted yet this turn.
+            saved = {k: self.slots.get(k) for k in keys if k in self.slots}
+            for k in keys:
+                self.slots.pop(k, None)
+            self.last_question_slot = target
+            self._extract(text, low)
+            supplied = any(k in self.slots for k in keys)
+            if not supplied:
+                for k, v in saved.items():
+                    self.slots[k] = v
+        else:
+            supplied = any(before.get(k) != self.slots.get(k) for k in keys) and any(
+                k in self.slots for k in keys
+            )
+            # A bare unit-less number after "to" ("change the quantity to 80").
+            if not supplied and target in ("quantity", "thickness_mm"):
+                m = re.search(r"\b(?:to|is|be)\s+(\d+(?:\.\d+)?)\b", low)
+                if m:
+                    self.slots[target] = (
+                        int(m.group(1)) if target == "quantity" else float(m.group(1))
+                    )
+                    supplied = True
+        if supplied:
+            self.awaiting_correction = False
+            return self._read_back("Updated. ")
+        # No new value given: drop the old one and ask for it again.
+        for k in keys:
+            self.slots.pop(k, None)
+        self.awaiting_confirmation = False
+        self.awaiting_correction = False
+        self.last_question_slot = target
+        return Reply(dict(INTAKE_FLOW)[target])
 
     # -- quality flow -----------------------------------------------------
     def _quality_step(self, text: str) -> Reply:

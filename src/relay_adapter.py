@@ -23,6 +23,11 @@ import json
 
 from agent import SheetLineAgent
 
+try:  # optional tracing (no-op unless enabled)
+    import tracing
+except Exception:  # pragma: no cover
+    tracing = None
+
 
 def normalize_incoming(payload: dict) -> dict:
     """Translate a raw Conversation Relay message into a simple event."""
@@ -80,16 +85,36 @@ class RelaySession:
         except Exception as exc:  # logging must never break a live call
             print(f"[relay] ticket sink failed: {exc!r}", flush=True)
 
+    def _trace_key(self) -> str:
+        return str(self.setup.get("session_id") or self.setup.get("call_sid") or id(self))
+
+    def close(self, reason: str = "connection_closed") -> None:
+        """End the call-level trace span (called by server.py on disconnect)."""
+        if tracing is not None and self.setup:
+            tracing.end_call(self._trace_key(), **{"sheetline.call.end_reason": reason})
+
     def handle(self, payload: dict) -> list[dict]:
         event = normalize_incoming(payload)
         if event["kind"] == "setup":
             self.setup = event
+            if tracing is not None:
+                # Only the session/call ids; never the caller's phone number.
+                tracing.start_call(
+                    self._trace_key(),
+                    **{
+                        "sheetline.transport": "twilio_conversation_relay",
+                        "sheetline.session_id": event.get("session_id") or "",
+                        "sheetline.call_sid": event.get("call_sid") or "",
+                    },
+                )
             return [text_message(self.agent.greeting())]
         if event["kind"] == "prompt_partial":
             return []  # caller is still speaking; hold the reply
         if event["kind"] == "prompt":
             reply = self.agent.respond(event["transcript"])
             self._emit_ticket(reply.ticket)
+            if reply.action == "handoff":
+                self.close("handoff")
             out = [text_message(reply.text, lang=event.get("lang"))]
             if reply.action == "handoff":
                 out.append(end_message({

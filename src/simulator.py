@@ -18,6 +18,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from agent import SheetLineAgent  # noqa: E402
 
+try:  # optional tracing (no-op unless enabled)
+    import tracing  # noqa: E402
+except Exception:  # pragma: no cover
+    tracing = None
+
 DEMO_QUOTE = [
     "I need a quote request please",
     "A mounting bracket, mild steel, 3 mm thick, 50 pieces, 600 by 400, laser cutting and bending, needed by next Friday, delivery",
@@ -33,6 +38,17 @@ DEMO_QUALITY = [
 
 
 def run(lines: list[str] | None = None) -> SheetLineAgent:
+    if tracing is not None and tracing.enabled():
+        tracing.start_call("simulator", **{"sheetline.transport": "simulator"})
+        print(f"[tracing] {tracing.mode()}", file=sys.stderr)
+    try:
+        return _run(lines)
+    finally:
+        if tracing is not None:
+            tracing.end_call("simulator")
+
+
+def _run(lines: list[str] | None = None) -> SheetLineAgent:
     agent = SheetLineAgent()
     print(f"AGENT: {agent.greeting()}")
     if lines is None:
